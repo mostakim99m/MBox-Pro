@@ -35,6 +35,8 @@ Sign-ins and settings stay on your PC; there is no server or account.
 
 Run **Actions › Build Windows › Run workflow** (tick *Update Electron* to use the latest Electron). To build locally, install Node.js LTS and run `update-and-build.bat`.
 
+You can also upload a `.zip` of the updated source to the repo root (**Add file › Upload files**): it is unpacked into the repo, built and released automatically. Bump the version first.
+
 ---
 
 Developed by **Mostakim Alam**
