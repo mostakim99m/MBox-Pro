@@ -1,0 +1,30 @@
+// Bridge between MBox Pro's own UI (src/ui) and the main process. Only this window gets it.
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('chathub', {
+  getState: () => ipcRenderer.invoke('state'),
+  onState: (cb) => ipcRenderer.on('state', (_e, s) => cb(s)),
+  onRename: (cb) => ipcRenderer.on('rename', (_e, id) => cb(id)),
+  onConfirm: (cb) => ipcRenderer.on('confirm', (_e, c) => cb(c)),
+  restart: () => ipcRenderer.invoke('restart'),
+  shareAnswer: (reqId, sourceId, withAudio) => ipcRenderer.invoke('share-answer', reqId, sourceId, withAudio),
+  activate: (id) => ipcRenderer.invoke('activate', id),
+  overlay: (open) => ipcRenderer.invoke('overlay', open),
+  add: (o) => ipcRenderer.invoke('add', o),
+  remove: (id) => ipcRenderer.invoke('remove', id),
+  update: (id, patch) => ipcRenderer.invoke('update', id, patch),
+  move: (id, dir) => ipcRenderer.invoke('move', id, dir),
+  reorder: (ids) => ipcRenderer.invoke('reorder', ids),
+  reload: (id) => ipcRenderer.invoke('reload', id),
+  menu: (id) => ipcRenderer.invoke('menu', id),
+  settings: (patch) => ipcRenderer.invoke('settings', patch),
+  openFeed: (key) => ipcRenderer.invoke('feed-open', key),
+  clearFeed: (serviceId) => ipcRenderer.invoke('clear-feed', serviceId || null),
+  removeFeed: (key) => ipcRenderer.invoke('remove-feed', key),
+  setBadge: (dataUrl, count) => ipcRenderer.invoke('badge', dataUrl, count),
+  unlock: (pin) => ipcRenderer.invoke('unlock', pin),
+  lockNow: () => ipcRenderer.invoke('lock-now'),
+  setPin: (pin, current) => ipcRenderer.invoke('set-pin', pin, current),
+  disableLock: (current) => ipcRenderer.invoke('disable-lock', current),
+  clearCache: (id) => ipcRenderer.invoke('clear-cache', id),
+});

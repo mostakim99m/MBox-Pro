@@ -1,0 +1,54 @@
+{
+  "name": "mbox-pro",
+  "version": "0.6.6",
+  "description": "MBox Pro — WhatsApp, Messenger, imo, Telegram, Teams and more in one Windows app.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "CHATHUB_TEST=1 electron .",
+    "build:win": "electron-builder --win --x64",
+    "icons": "python3 scripts/make-icons.py assets"
+  },
+  "author": "Md Mostakim Alam",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0"
+  },
+  "productName": "MBox Pro",
+  "build": {
+    "appId": "com.mboxpro.desktop",
+    "productName": "MBox Pro",
+    "files": [
+      "src/**",
+      "assets/**",
+      "package.json",
+      "!src/selftest.js"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "executableName": "MBoxPro",
+    "copyright": "Copyright © 2026 Md Mostakim Alam",
+    "portable": {
+      "artifactName": "MBoxPro-Portable-${version}.exe"
+    },
+    "extraResources": [
+      {
+        "from": "assets/icon.ico",
+        "to": "icon.ico"
+      }
+    ]
+  }
+}

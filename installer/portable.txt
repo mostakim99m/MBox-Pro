@@ -1,0 +1,13 @@
+MBox Pro — portable mode
+
+This file tells MBox Pro to keep everything (sign-ins, settings) in the "Data" folder
+next to MBoxPro.exe instead of on drive C:.
+
+  • Put this whole MBoxPro folder anywhere, e.g. E:\MBoxPro
+  • Run MBoxPro.exe
+  • "Start with Windows" (Settings › More settings › Startup) starts it from this folder.
+    If you move the folder or the drive letter changes, just open MBoxPro.exe once
+    from the new place and it updates itself.
+
+Delete this file to make MBox Pro use the normal %APPDATA% location instead.
+Developed by Md Mostakim Alam

@@ -1,0 +1,116 @@
+# MBox Pro — build for Windows on GitHub Actions
+#
+# Runs on a real Windows machine and produces:
+#   MBoxPro-Setup-x.y.z.exe      (installer)
+#   MBoxPro-Portable-x.y.z.zip   (unzip to e.g. E:\ → E:\MBoxPro\MBoxPro.exe)
+#
+# How to start a build:
+#   • Actions tab › "Build Windows" › "Run workflow"  → files appear under the run's "Artifacts"
+#   • or push a tag like v0.6.7                       → files are also attached to a GitHub Release
+#
+# Developed by Md Mostakim Alam
+
+name: Build Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      update_electron:
+        description: "Update Electron to the latest version before building"
+        type: boolean
+        default: false
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write   # needed to create the Release when a tag is pushed
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Update Electron (optional)
+        if: ${{ inputs.update_electron }}
+        run: npm install --save-dev electron@latest electron-builder@latest
+
+      - name: Read version
+        id: ver
+        run: |
+          $v = node -p "require('./package.json').version"
+          "version=$v" >> $env:GITHUB_OUTPUT
+          $e = node -p "require('./node_modules/electron/package.json').version"
+          Write-Host "MBox Pro $v with Electron $e"
+
+      - name: Self-test (stops the build if something is broken)
+        env:
+          CHATHUB_TEST: "1"
+          CHATHUB_USERDATA: ${{ runner.temp }}\mbox-test\data
+          CHATHUB_SHOTS: ${{ runner.temp }}\mbox-test\screenshots
+        run: |
+          npx electron . 2>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP\selftest.log"
+          $log = Get-Content "$env:RUNNER_TEMP\selftest.log" -Raw
+          if ($log -notmatch '"ok":true') { Write-Error "Self-test failed - see the log above"; exit 1 }
+
+      - name: Keep self-test screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selftest-screenshots
+          path: ${{ runner.temp }}\mbox-test\screenshots
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Build the app
+        run: npx electron-builder --win dir --x64 --publish never
+
+      - name: Make the portable zip
+        run: |
+          $v = "${{ steps.ver.outputs.version }}"
+          New-Item -ItemType Directory -Force -Path dist\portable | Out-Null
+          Copy-Item -Recurse dist\win-unpacked dist\portable\MBoxPro
+          Copy-Item installer\portable.txt dist\portable\MBoxPro\
+          Compress-Archive -Path dist\portable\MBoxPro -DestinationPath "dist\MBoxPro-Portable-$v.zip" -CompressionLevel Optimal
+
+      - name: Make the installer
+        run: |
+          $makensis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (-not (Test-Path $makensis)) {
+            choco install nsis -y --no-progress
+          }
+          & $makensis /V2 "/DVERSION=${{ steps.ver.outputs.version }}" installer\mboxpro.nsi
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Upload the files
+        uses: actions/upload-artifact@v4
+        with:
+          name: MBoxPro-${{ steps.ver.outputs.version }}
+          path: |
+            dist/MBoxPro-Setup-*.exe
+            dist/MBoxPro-Portable-*.zip
+          retention-days: 30
+
+      - name: Attach to a GitHub Release (tag builds only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: MBox Pro ${{ steps.ver.outputs.version }}
+          files: |
+            dist/MBoxPro-Setup-*.exe
+            dist/MBoxPro-Portable-*.zip
