@@ -163,8 +163,10 @@ jobs:
           name: MBox Pro ${{ steps.ver.outputs.version }}
           overwrite_files: true
           body: |
-            **MBoxPro-Setup-${{ steps.ver.outputs.version }}.exe** — installer (no admin rights needed).
-            **MBoxPro-Portable-${{ steps.ver.outputs.version }}.zip** — unzip to e.g. `E:\` and run `E:\MBoxPro\MBoxPro.exe`.
+            WhatsApp, Messenger, Telegram, Teams and other chat apps in one Windows window, each with its own sign-in.
+
+            - **MBoxPro-Setup-${{ steps.ver.outputs.version }}.exe** — installer (no admin rights needed).
+            - **MBoxPro-Portable-${{ steps.ver.outputs.version }}.zip** — unzip to e.g. `E:\` and run `E:\MBoxPro\MBoxPro.exe`.
 
             Windows SmartScreen may warn because the app is not code-signed: *More info › Run anyway*.
           files: |
