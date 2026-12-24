@@ -5,7 +5,7 @@ SetCompressor /SOLID lzma
 
 !define APP      "MBox Pro"
 !ifndef VERSION
-  !define VERSION "0.6.6"  ; update-and-build.bat passes /DVERSION=x.y.z
+  !define VERSION "0.7"  ; update-and-build.bat passes /DVERSION=x.y.z
 !endif
 !define EXE      "MBoxPro.exe"
 !define SRC      "..\dist\win-unpacked"
@@ -18,7 +18,10 @@ InstallDirRegKey HKCU "Software\${APP}" "InstallDir"
 RequestExecutionLevel user
 BrandingText "${APP} ${VERSION}"
 
-VIProductVersion "${VERSION}.0"
+!ifndef VIVERSION
+  !define VIVERSION "${VERSION}.0.0"  ; four parts, as Windows wants them (the workflow passes it)
+!endif
+VIProductVersion "${VIVERSION}"
 VIAddVersionKey "ProductName" "${APP}"
 VIAddVersionKey "FileDescription" "${APP} Setup"
 VIAddVersionKey "FileVersion" "${VERSION}"

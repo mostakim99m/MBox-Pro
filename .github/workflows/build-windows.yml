@@ -101,7 +101,7 @@ jobs:
       - name: Read version
         id: ver
         run: |
-          $v = node -p "require('./package.json').version"
+          $v = (node -p "require('./package.json').version") -replace '\.0$', ''   # package.json needs x.y.0; releases use x.y
           "version=$v" >> $env:GITHUB_OUTPUT
           $e = node -p "require('./node_modules/electron/package.json').version"
           Write-Host "MBox Pro $v with Electron $e"
@@ -142,7 +142,8 @@ jobs:
           if (-not (Test-Path $makensis)) {
             choco install nsis -y --no-progress
           }
-          & $makensis /V2 "/DVERSION=${{ steps.ver.outputs.version }}" installer\mboxpro.nsi
+          $vi = "${{ steps.ver.outputs.version }}".Split('.'); while ($vi.Count -lt 4) { $vi += '0' }
+          & $makensis /V2 "/DVERSION=${{ steps.ver.outputs.version }}" "/DVIVERSION=$($vi -join '.')" installer\mboxpro.nsi
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
       - name: Upload the files

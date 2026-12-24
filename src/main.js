@@ -159,7 +159,7 @@ function publicState() {
     platform: process.platform,
     portable: PORTABLE_KIND,
     exeDir: EXE_DIR,
-    version: app.getVersion(),
+    version: app.getVersion().replace(/\.0$/, ''),   // shown as two parts: 0.7
   };
 }
 
