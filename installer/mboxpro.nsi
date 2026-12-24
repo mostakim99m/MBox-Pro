@@ -5,7 +5,7 @@ SetCompressor /SOLID lzma
 
 !define APP      "MBox Pro"
 !ifndef VERSION
-  !define VERSION "0.7"  ; update-and-build.bat passes /DVERSION=x.y.z
+  !define VERSION "1.6"  ; update-and-build.bat passes /DVERSION=x.y.z
 !endif
 !define EXE      "MBoxPro.exe"
 !define SRC      "..\dist\win-unpacked"

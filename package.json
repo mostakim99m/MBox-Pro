@@ -1,6 +1,6 @@
 {
   "name": "mbox-pro",
-  "version": "0.7.0",
+  "version": "1.6.0",
   "description": "MBox Pro — WhatsApp, Messenger, imo, Telegram, Teams and more in one Windows app.",
   "main": "src/main.js",
   "scripts": {
