@@ -245,7 +245,7 @@ function renderSettings() {
     h('div', {},
       h('div', { class: 'about-name', text: `MBox Pro ${S.version}${S.portable ? ' (portable)' : ''}` }),
       S.portable === 'folder' ? h('div', { class: 'about-by', text: `Data: ${S.exeDir}\\Data` }) : null,
-      h('div', { class: 'about-by', text: 'Developed by Md Mostakim Alam' })));
+      h('div', { class: 'about-by', text: 'Developed by Mostakim Alam' })));
   if (!showMore) { page.replaceChildren(h('div', { class: 'wrap', style: 'max-width:820px' }, basics, footer)); return; }
 
   const from = h('input', { class: 'text-in', type: 'time', value: st.quiet.from, 'aria-label': 'Quiet hours start' });

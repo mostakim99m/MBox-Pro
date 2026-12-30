@@ -10,4 +10,4 @@ next to MBoxPro.exe instead of on drive C:.
     from the new place and it updates itself.
 
 Delete this file to make MBox Pro use the normal %APPDATA% location instead.
-Developed by Md Mostakim Alam
+Developed by Mostakim Alam

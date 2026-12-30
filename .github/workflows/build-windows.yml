@@ -11,7 +11,7 @@
 #   • or upload a .zip of the updated project to the repo root → unpacked, built, released
 #   • or push a tag like v0.6.7 → same, Release included
 #
-# Developed by Md Mostakim Alam
+# Developed by Mostakim Alam
 
 name: Build Windows
 

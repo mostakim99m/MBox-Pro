@@ -10,7 +10,7 @@ rem    3. raise the app version  (0.5.4 -> 0.5.5)
 rem    4. build  dist\MBoxPro-Portable-x.y.z.zip
 rem              dist\MBoxPro-Setup-x.y.z.exe   (needs NSIS)
 rem
-rem  Developed by Md Mostakim Alam
+rem  Developed by Mostakim Alam
 rem ==================================================================
 setlocal EnableExtensions EnableDelayedExpansion
 title MBox Pro - update and build

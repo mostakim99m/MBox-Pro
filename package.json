@@ -1,6 +1,6 @@
 {
   "name": "mbox-pro",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "MBox Pro — WhatsApp, Messenger, imo, Telegram, Teams and more in one Windows app.",
   "main": "src/main.js",
   "scripts": {
@@ -9,7 +9,7 @@
     "build:win": "electron-builder --win --x64",
     "icons": "python3 scripts/make-icons.py assets"
   },
-  "author": "Md Mostakim Alam",
+  "author": "Mostakim Alam",
   "license": "MIT",
   "devDependencies": {
     "electron": "^45.4.1",
@@ -40,7 +40,7 @@
       "output": "dist"
     },
     "executableName": "MBoxPro",
-    "copyright": "Copyright © 2026 Md Mostakim Alam",
+    "copyright": "Copyright © 2026 Mostakim Alam",
     "portable": {
       "artifactName": "MBoxPro-Portable-${version}.exe"
     },
